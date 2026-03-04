@@ -16,8 +16,8 @@ export async function getIds(providers, type, startDate, endDate) {
   const providersCondition = providers && providers.length
       ? `AND provider in (${providers.map(it => `'${it}'`).join(',')})`
       : '';
-  const titleCondition = type === Type.MOVIE
-      ? 'AND torrents.title NOT LIKE \'%[Erotic]%\''
+  const titleCondition = [Type.MOVIE, Type.SERIES, Type.ANIME].includes(type)
+      ? 'AND torrents.title LIKE \'%[Erotic]%\''
       : '';
   const sortCondition = type === Type.MOVIE ? 'sum(torrents.seeders)' : 'max(torrents.seeders)';
   const query = `SELECT files."${idName}"
